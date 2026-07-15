@@ -1,2 +1,3 @@
-# Daisy-You-Yaru.github.io
-I'm a student major in statistics and finance in CUFE, expected graduate in 2029.
+# 这是我的个人主页
+我是一名中央财经大学2025级的学生黛西小姐。这是我的个人主页。
+
