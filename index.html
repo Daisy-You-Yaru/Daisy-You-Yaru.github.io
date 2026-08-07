@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daisy · 个人主页</title>
+<title>游雅茹 · 个人主页</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Geist:wght@350;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -61,16 +61,12 @@ ul{list-style:none}
    Hero
    ============================================================ */
 .hero-fixed{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--space-2xl);
   padding:var(--space-3xl) var(--page-gutter) var(--space-2xl);
-  text-align:center;max-width:42rem;margin:0 auto;
+  max-width:var(--content-max);margin:0 auto;
 }
-.hero-fixed .avatar{
-  width:96px;height:96px;border-radius:50%;margin:0 auto var(--space-lg);
-  background:var(--color-paper-2);overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-}
-.hero-fixed .avatar img{width:100%;height:100%;object-fit:cover}
-.hero-fixed .avatar-placeholder{font-size:2.25rem;color:var(--color-accent);line-height:1;user-select:none}
+.hero-text{flex:1;min-width:0}
 .hero-fixed h1{
   font-family:var(--font-display);font-size:var(--text-display);font-weight:400;
   line-height:1.08;letter-spacing:-0.025em;color:var(--color-ink);
@@ -85,8 +81,15 @@ ul{list-style:none}
 }
 .hero-fixed .accent-mark{
   display:inline-block;width:24px;height:2px;background:var(--color-accent);
-  margin:var(--space-md) auto 0;border-radius:1px;
+  margin-top:var(--space-md);border-radius:1px;
 }
+.hero-photo{
+  flex-shrink:0;
+  width:280px;height:280px;border-radius:50%;
+  overflow:hidden;
+  box-shadow:0 4px 24px oklch(0% 0 0 / 0.08);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
 
 /* ============================================================
    Bento Grid
@@ -219,14 +222,17 @@ ul{list-style:none}
   :root{--text-display:clamp(2rem, 7vw, 3.25rem)}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:var(--space-sm)}
   .cell{min-height:10rem}
-  .hero-fixed{padding:var(--space-2xl) var(--page-gutter) var(--space-xl)}
+  .hero-fixed{flex-direction:column-reverse;text-align:center;padding:var(--space-2xl) var(--page-gutter) var(--space-xl);gap:var(--space-xl)}
   .hero-fixed h1{font-size:clamp(1.8rem,7vw,2.5rem)}
+  .hero-fixed .accent-mark{margin-left:auto;margin-right:auto}
+  .hero-photo{width:180px;height:180px}
   .foot-letter{padding:var(--space-2xl) var(--page-gutter)}
   .cell::after{opacity:0.5;transform:translateX(0)}
 }
 @media(max-width:414px){
   .bento{grid-template-columns:1fr;gap:var(--space-sm)}
   .cell{min-height:8rem}
+  .hero-photo{width:140px;height:140px}
 }
 </style>
 </head>
@@ -234,7 +240,7 @@ ul{list-style:none}
 
 <!-- N9 Nav -->
 <header class="nav-edge">
-  <a href="index.html" class="wordmark">Daisy</a>
+  <a href="index.html" class="wordmark">游雅茹</a>
   <nav class="nav-links">
     <a href="about.html" class="nav-link">关于</a>
     <a href="education.html" class="nav-link">教育</a>
@@ -246,13 +252,15 @@ ul{list-style:none}
 
 <!-- Hero -->
 <section class="hero-fixed" id="hero">
-  <div class="avatar">
-    <span class="avatar-placeholder">D</span>
+  <div class="hero-text">
+    <h1>游雅茹</h1>
+    <p class="subtitle">中央财经大学 · 2025级</p>
+    <p class="tagline">保持热爱，奔赴山海</p>
+    <div class="accent-mark"></div>
   </div>
-  <h1>黛西</h1>
-  <p class="subtitle">中央财经大学 · 2025级</p>
-  <p class="tagline">保持热爱，奔赴山海</p>
-  <div class="accent-mark"></div>
+  <div class="hero-photo">
+    <img src="Images/BioImage.JPG" alt="游雅茹">
+  </div>
 </section>
 
 <!-- Bento Grid — clickable tiles -->
@@ -262,7 +270,7 @@ ul{list-style:none}
   <a href="about.html" class="cell" style="grid-column:span 2;grid-row:span 2">
     <p class="cell-label">About</p>
     <h2 class="cell-heading">关于我</h2>
-    <p class="cell-text">你好！我是黛西，中央财经大学2025级学生。热爱生活，喜欢探索新事物，对财经与科技交叉领域充满好奇。学习之余，我喜欢摄影、阅读和旅行。</p>
+    <p class="cell-text">你好！我是游雅茹，中央财经大学2025级学生，主修统计与金融。热爱生活，喜欢探索新事物，对数据分析与金融交叉领域充满好奇。学习之余，我喜欢摄影、阅读和旅行。</p>
   </a>
 
   <!-- Tile 2: Education → education.html -->
@@ -273,48 +281,38 @@ ul{list-style:none}
       <p class="edu-year">2025 – 2029</p>
       <p class="edu-school">中央财经大学</p>
       <p class="edu-degree">本科</p>
-      <p class="edu-desc">主修专业学习中，积极参与校园活动与学术项目。</p>
+      <p class="edu-desc">主修统计与金融，积极参与校园活动与学术项目。</p>
     </div>
   </a>
 
   <!-- Tile 3: Skills → skills.html -->
   <a href="skills.html" class="cell">
     <p class="cell-label">Skills</p>
-    <div class="skill-row">
-      <span class="skill-name">Microsoft Office</span>
-      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:85%"></div></div>
-    </div>
-    <div class="skill-row">
-      <span class="skill-name">Python 数据分析</span>
-      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:60%"></div></div>
-    </div>
-    <div class="skill-row">
-      <span class="skill-name">英语</span>
-      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:80%"></div></div>
-    </div>
-    <div class="skill-row">
-      <span class="skill-name">摄影</span>
-      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:75%"></div></div>
-    </div>
+    <div class="skill-row"><span class="skill-name">Microsoft Office</span></div>
+    <div class="skill-row"><span class="skill-name">AI</span></div>
+    <div class="skill-row"><span class="skill-name">Python</span></div>
+    <div class="skill-row"><span class="skill-name">英语</span></div>
+    <div class="skill-row"><span class="skill-name">日语</span></div>
   </a>
 
   <!-- Tile 4: Award 1 → awards.html -->
   <a href="awards.html" class="cell">
     <p class="cell-label">Awards</p>
-    <p class="stat-number" style="font-size:var(--text-2xl);margin-bottom:var(--space-xs)">奖学金</p>
-    <p class="stat-label">优秀学生奖学金 · 2026</p>
+    <p class="stat-number" style="font-size:var(--text-xl);margin-bottom:var(--space-xs);line-height:1.2">MCM/ICM</p>
+    <p class="stat-label">美国大学生数学建模竞赛 · 一等奖</p>
   </a>
 
   <!-- Tile 5: Award 2 → awards.html -->
   <a href="awards.html" class="cell">
-    <p class="stat-number" style="font-size:var(--text-2xl);margin-bottom:var(--space-xs)">竞赛</p>
-    <p class="stat-label">全国大学生英语竞赛 · 二等奖</p>
+    <p class="cell-label">Awards</p>
+    <p class="stat-number" style="font-size:var(--text-2xl);margin-bottom:var(--space-xs)">二等奖</p>
+    <p class="stat-label">全国大学生英语竞赛 · 2026</p>
   </a>
 
   <!-- Tile 6: Award 3 → awards.html -->
   <a href="awards.html" class="cell">
-    <p class="stat-number" style="font-size:var(--text-2xl);margin-bottom:var(--space-xs)">荣誉</p>
-    <p class="stat-label">校级优秀班干部 · 2025</p>
+    <p class="stat-number" style="font-size:var(--text-2xl);margin-bottom:var(--space-xs)">Meritorious</p>
+    <p class="stat-label">MCM/ICM · Meritorious Winner</p>
   </a>
 
   <!-- Tile 7: Contact → contact.html -->
@@ -323,15 +321,11 @@ ul{list-style:none}
     <h2 class="cell-heading">联系方式</h2>
     <div class="contact-row">
       <span>邮箱</span>
-      <span class="cv">daisy@example.com</span>
+      <span class="cv">2025311161@email.cufe.edu.cn</span>
     </div>
     <div class="contact-row">
       <span>所在地</span>
-      <span class="cv">北京市</span>
-    </div>
-    <div class="contact-row">
-      <span>微信</span>
-      <span class="cv">daisy_2025</span>
+      <span class="cv">北京 / 成都</span>
     </div>
   </a>
 
@@ -345,7 +339,7 @@ ul{list-style:none}
   <!-- Tile 9: Interest → about.html -->
   <a href="about.html" class="cell">
     <p class="cell-label">Interest</p>
-    <p class="cell-text">摄影 · 阅读 · 旅行<br>用镜头记录世界，在文字中发现自我</p>
+    <p class="cell-text">摄影 · 阅读 · 旅行 · 手工<br>用镜头记录世界，用双手创造美好</p>
   </a>
 
 </section>
@@ -354,11 +348,11 @@ ul{list-style:none}
 <footer class="foot-letter">
   <p class="foot-letter__close">
     感谢你的停留。<br>
-    <span class="foot-letter__sign">— Daisy</span>
+    <span class="foot-letter__sign">— 游雅茹</span>
   </p>
   <p class="foot-letter__ps">
     P.S. — 欢迎来信：
-    <a href="mailto:daisy@example.com" style="color:var(--color-accent)">daisy@example.com</a>
+    <a href="mailto:2025311161@email.cufe.edu.cn" style="color:var(--color-accent)">2025311161@email.cufe.edu.cn</a>
   </p>
 </footer>
 
