@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>获奖荣誉 · 游雅茹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Geist:wght@350;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Hallmark · genre: editorial · macrostructure: Stat-Led · theme: Garden
+ * nav: N1a minimal nav-links · footer: Ft2 Inline single line · enrichment: none
+ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{overflow-x:clip;font-family:var(--font-body);font-weight:350;line-height:1.6;color:var(--color-ink);background:var(--color-paper)}
+a{color:var(--color-accent);text-decoration:none;transition:color var(--dur-fast) var(--ease-out)}
+a:hover{color:var(--color-accent-hover)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+
+.nav-back{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:var(--space-lg) var(--page-gutter);
+  position:sticky;top:0;z-index:100;
+  background:var(--color-paper);
+}
+.nav-back .wordmark{
+  font-family:var(--font-outlier);font-size:var(--text-base);font-weight:500;
+  color:var(--color-ink);letter-spacing:-0.01em;
+}
+.back-link{
+  font-family:var(--font-body);font-size:var(--text-sm);font-weight:400;
+  color:var(--color-neutral);transition:color var(--dur-fast) var(--ease-out);
+}
+.back-link:hover{color:var(--color-accent)}
+.nav-links{display:flex;align-items:center;gap:var(--space-lg)}
+
+.page-hero{
+  padding:var(--space-2xl) var(--page-gutter) var(--space-xl);
+  max-width:var(--content-max);margin:0 auto;
+}
+.page-hero .label{
+  font-family:var(--font-outlier);font-size:var(--text-xs);font-weight:400;
+  color:var(--color-neutral);text-transform:uppercase;letter-spacing:0.08em;
+  margin-bottom:var(--space-sm);
+}
+.page-hero h1{
+  font-family:var(--font-display);font-size:var(--text-display);font-weight:400;
+  line-height:1.08;letter-spacing:-0.025em;color:var(--color-ink);
+  max-width:20ch;
+}
+.page-hero .accent-mark{
+  display:inline-block;width:24px;height:2px;background:var(--color-accent);
+  margin-top:var(--space-md);border-radius:1px;
+}
+
+.award-summary{
+  display:flex;gap:var(--space-2xl);
+  padding:0 var(--page-gutter) var(--space-2xl);
+  max-width:var(--content-max);margin:0 auto;
+  flex-wrap:wrap;
+}
+.award-summary .stat{
+  font-family:var(--font-display);font-size:var(--text-3xl);font-weight:400;
+  color:var(--color-accent);line-height:1.1;
+}
+.award-summary .stat small{
+  display:block;font-family:var(--font-body);font-size:var(--text-xs);
+  color:var(--color-neutral);font-weight:350;margin-top:var(--space-2xs);
+}
+
+.awards-list{
+  padding:0 var(--page-gutter) var(--space-3xl);
+  max-width:var(--content-max);margin:0 auto;
+}
+.award-item{
+  display:grid;grid-template-columns:8rem 1fr;
+  gap:var(--space-lg);padding:var(--space-lg) 0;
+  border-bottom:var(--rule-hairline);
+}
+.award-item:first-child{border-top:var(--rule-hairline)}
+.award-year{
+  font-family:var(--font-outlier);font-size:var(--text-sm);font-weight:400;
+  color:var(--color-accent);padding-top:var(--space-3xs);
+}
+.award-body h3{
+  font-family:var(--font-display);font-size:var(--text-lg);font-weight:400;
+  line-height:1.3;letter-spacing:-0.015em;color:var(--color-ink);
+  margin-bottom:var(--space-2xs);
+}
+.award-body .org{
+  font-size:var(--text-sm);color:var(--color-accent);font-weight:500;
+  margin-bottom:var(--space-xs);
+}
+.award-body p{
+  font-size:var(--text-sm);line-height:1.6;color:var(--color-muted);
+  max-width:52ch;
+}
+
+.foot-inline{
+  padding:var(--space-xl) var(--page-gutter);
+  text-align:center;border-top:var(--rule-hairline);
+}
+.foot-inline span{
+  font-family:var(--font-outlier);font-size:var(--text-xs);
+  color:var(--color-neutral);
+}
+
+@media(max-width:768px){
+  :root{--text-display:clamp(2rem, 7vw, 3.25rem)}
+  .page-hero h1{font-size:clamp(1.8rem,7vw,2.5rem)}
+  .award-item{grid-template-columns:1fr;gap:var(--space-xs)}
+  .award-summary{gap:var(--space-lg)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav-back">
+  <a href="index.html" class="wordmark">游雅茹</a>
+  <nav class="nav-links">
+    <a href="about.html" class="back-link">关于</a>
+    <a href="education.html" class="back-link">教育</a>
+    <a href="skills.html" class="back-link">技能</a>
+    <a href="awards.html" class="back-link">奖励</a>
+    <a href="contact.html" class="back-link">联系</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <p class="label">Awards</p>
+  <h1>获奖荣誉</h1>
+  <div class="accent-mark"></div>
+</section>
+
+<div class="award-summary">
+  <div class="stat">1<small>国际竞赛</small></div>
+  <div class="stat">M<small>美赛一等奖</small></div>
+  <div class="stat">2<small>国家级奖项</small></div>
+</div>
+
+<section class="awards-list">
+
+  <div class="award-item">
+    <span class="award-year">2026.02</span>
+    <div class="award-body">
+      <h3>美国大学生数学建模竞赛 (MCM/ICM)</h3>
+      <p class="org">一等奖 · Meritorious Winner</p>
+      <p>主导 20 页+ 全英文学术论文的整体架构，将复杂的数学模型转化为逻辑严密的技术叙事，确保了从问题定义、模型假设到灵敏度分析的严谨性。运用 Python (Matplotlib/Seaborn) 与 Excel 绘制多维度数据图表及逻辑流程图，实现高信息密度的专业可视化。负责对建模逻辑进行"黑盒测试"，撰写详尽的灵敏度分析与误差分析，提升模型的稳健性与学术说服力。精通 Typst 学术排版，高效处理复杂的公式组、交叉引用及参考文献，确保成果产出的专业水准。</p>
+    </div>
+  </div>
+
+  <div class="award-item">
+    <span class="award-year">2026.05</span>
+    <div class="award-body">
+      <h3>全国大学生英语竞赛</h3>
+      <p class="org">二等奖</p>
+      <p>C 类二等奖，展现了扎实的英语综合应用能力。</p>
+    </div>
+  </div>
+
+</section>
+
+<footer class="foot-inline">
+  <span>游雅茹 · 2025 – 2026</span>
+</footer>
+
+</body>
+</html>
